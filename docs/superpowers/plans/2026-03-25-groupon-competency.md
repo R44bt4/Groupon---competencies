@@ -689,6 +689,7 @@ def client(tmp_path):
     """Each test gets its own SQLite file so connections share the same DB."""
     db_file = str(tmp_path / 'test.db')
     app_module.DB_PATH = db_file
+    app_module.failed_attempts.clear()  # reset rate-limit state between tests
     app.config['TESTING'] = True
     app.config['SECRET_KEY'] = 'test-secret'
     with app.test_client() as client:
