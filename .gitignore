@@ -1,0 +1,5 @@
+temp/
+logs/
+projects/
+.playwright-mcp/
+.DS_Store
